@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>پرداخت امن</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: IRANSans, sans-serif;
+  background: linear-gradient(135deg, #f1f3f6, #e6e9ef);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+}
+
+.checkout-card {
+  background: #fff;
+  width: 420px;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  font-size: 20px;
+}
+
+.secure {
+  font-size: 13px;
+  color: #0a8f08;
+}
+
+.input-box {
+  margin-bottom: 15px;
+}
+
+.input-box.full {
+  width: 100%;
+}
+
+label {
+  font-size: 12px;
+  color: #666;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: .3s;
+}
+
+textarea {
+  resize: none;
+  height: 70px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #ef394e;
+  box-shadow: 0 0 0 2px rgba(239,57,78,.1);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.expire {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ef394e, #d62c42);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+.note {
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+  margin-top: 10px;
+}
+
+</style>
+<body>
+
+<div class="checkout-card">
+  <div class="header">
+    <h2>پرداخت اینترنتی</h2>
+    <span class="secure">🔒 اتصال امن</span>
+  </div>
+
+  <form id="paymentForm">
+
+    <div class="input-box full">
+      <label>شماره کارت</label>
+      <input id="cardNumber" type="text" placeholder="**** **** **** ****" maxlength="19">
+    </div>
+
+    <div class="row">
+      <div class="input-box">
+        <label>CVV2</label>
+        <input type="password" maxlength="4" placeholder="***">
+      </div>
+
+      <div class="input-box">
+        <label>تاریخ انقضا</label>
+        <div class="expire">
+          <input type="text" maxlength="2" placeholder="MM">
+          <span>/</span>
+          <input type="text" maxlength="2" placeholder="YY">
+        </div>
+      </div>
+    </div>
+
+    <div class="input-box full">
+      <label>شماره موبایل</label>
+      <input type="tel" placeholder="09*********">
+    </div>
+
+    <div class="input-box full">
+      <label>کد پستی</label>
+      <input type="text" maxlength="10" placeholder="XXXXXXXXXX">
+    </div>
+
+    <div class="input-box full">
+      <label>آدرس کامل</label>
+      <textarea placeholder="استان، شهر، خیابان، پلاک"></textarea>
+    </div>
+
+    <button type="submit">پرداخت نهایی</button>
+
+    <p class="note">
+      با کلیک روی پرداخت، قوانین و مقررات را می‌پذیرید
+    </p>
+
+  </form>
+</div>
+<script>
+const cardInput = document.getElementById("cardNumber");
+
+cardInput.addEventListener("input", () => {
+  let value = cardInput.value.replace(/\D/g, "");
+  value = value.match(/.{1,4}/g);
+  cardInput.value = value ? value.join(" ") : "";
+});
+
+document.getElementById("paymentForm").addEventListener("submit", e => {
+  e.preventDefault();
+  alert("پرداخت به صورت نمایشی انجام شد");
+});
+
+</script>
+</body>
+</html>

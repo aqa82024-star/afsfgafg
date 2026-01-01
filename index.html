@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه آنلاین مدرن</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+          
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        /* Dark Mode */
+        .dark {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        
+        .dark header {
+            background-color: #2d3748;
+        }
+        
+        .dark .bg-white {
+            background-color: #2d3748;
+        }
+        
+        .dark .bg-gray-50 {
+            background-color: #1a202c;
+        }
+        
+        .dark .text-gray-800,
+        .dark .text-gray-700 {
+            color: #e2e8f0;
+        }
+        
+        .dark .text-gray-600 {
+            color: #a0aec0;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #4a5568;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #9333ea, #3b82f6);
+            z-index: 100;
+            transition: width 0.1s ease;
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slider-item {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-btn.active {
+            color: #ec4899;
+            fill: #ec4899;
+        }
+        
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: auto;
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 50;
+        }
+        
+        .dark .search-results {
+            background: #2d3748;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Countdown Timer */
+        .countdown-timer {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .countdown-box {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .dark .toast {
+            background: #2d3748;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            z-index: 998;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(147, 51, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .dark .chat-box {
+            background: #2d3748;
+        }
+        
+        .chat-box.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .chat-message {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            max-width: 80%;
+        }
+        
+        .dark .chat-message {
+            background: #374151;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .dark .chat-input-container {
+            border-color: #4a5568;
+        }
+        
+        /* Rating Stars */
+        .rating-stars {
+            color: #fbbf24;
+            display: flex;
+            gap: 2px;
+        }
+        
+        /* Online Visitors */
+        .online-badge {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .online-pulse {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Discount Coupon Input */
+        .coupon-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* Filter Panel */
+        .filter-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .dark .filter-panel {
+            background: #2d3748;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        /* Recently Viewed */
+        .recently-viewed {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .slider-item img {
+                height: 300px;
+                object-fit: cover;
+            }
+            
+            .chat-box {
+                width: 90vw;
+                right: 5vw;
+                left: 5vw;
+            }
+            
+            .online-badge {
+                font-size: 12px;
+                padding: 8px 15px;
+                top: 85px;
+            }
+        }
+    </style>
+  <!-- <style>@view-transition { navigation: auto; }</style> -->
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50"><!-- Progress Bar -->
+  <div id="progressBar" class="progress-bar"></div><!-- Online Visitors Badge -->
+  <div class="online-badge">
+   <div class="online-pulse"></div><span id="onlineCount">127</span> <span id="onlineText">نفر الان در حال خرید</span>
+  </div><!-- Header -->
+  <header class="bg-white shadow-md fixed top-0 w-full z-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20"><!-- Logo -->
+     <div class="flex items-center space-x-4 space-x-reverse">
+      <div class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+       فروشگاه مدرن
+      </div>
+     </div><!-- Navigation -->
+     <nav class="hidden md:flex space-x-8 space-x-reverse"><a href="#home" class="text-gray-700 hover:text-purple-600 font-medium transition">خانه</a> <a href="#categories" class="text-gray-700 hover:text-purple-600 font-medium transition">دسته‌بندی‌ها</a> <a href="#products" class="text-gray-700 hover:text-purple-600 font-medium transition">محصولات</a> <a href="#blog" class="text-gray-700 hover:text-purple-600 font-medium transition">وبلاگ</a> <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium transition">تماس</a>
+     </nav><!-- Search & Actions -->
+     <div class="flex items-center space-x-4 space-x-reverse">
+      <div class="relative hidden sm:block"><input type="text" id="searchInput" placeholder="جستجو در محصولات..." class="w-64 px-4 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500">
+       <svg class="absolute right-3 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+       </svg>
+       <div id="searchResults" class="search-results"></div>
+      </div><button onclick="toggleDarkMode()" class="p-2 text-gray-700 hover:text-purple-600 transition">
+       <svg id="darkModeIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+       </svg></button> <button onclick="toggleWishlist()" class="relative p-2 text-gray-700 hover:text-purple-600 transition">
+       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+       </svg><span id="wishlistCount" class="cart-badge absolute -top-1 -left-1 bg-pink-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span> </button> <button onclick="openCompare()" class="relative p-2 text-gray-700 hover:text-purple-600 transition">
+       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+       </svg><span id="compareCount" class="cart-badge absolute -top-1 -left-1 bg-blue-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span> </button> <button onclick="toggleCart()" class="relative p-2 text-gray-700 hover:text-purple-600 transition">
+       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+       </svg><span id="cartCount" class="cart-badge absolute -top-1 -left-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span> </button>
+     </div>
+    </div>
+   </div>
+  </header><!-- Main Content -->
+  <main class="pt-20 w-full h-full overflow-auto"><!-- Slider -->
+   <section id="home" class="slider-container h-96 md:h-[500px] lg:h-[600px]">
+    <div class="slider-track" id="sliderTrack">
+     <div class="slider-item"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&amp;h=600&amp;fit=crop" alt="بنر 1" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+       <div class="text-center text-white">
+        <h2 class="text-4xl md:text-6xl font-bold mb-4">تخفیف‌های ویژه</h2>
+        <p class="text-xl md:text-2xl mb-6">تا ۵۰٪ تخفیف روی محصولات منتخب</p>
+        <div class="countdown-timer" id="countdownTimer">
+         <div class="countdown-box"><span class="countdown-number" id="days">00</span> <span class="countdown-label">روز</span>
+         </div>
+         <div class="countdown-box"><span class="countdown-number" id="hours">00</span> <span class="countdown-label">ساعت</span>
+         </div>
+         <div class="countdown-box"><span class="countdown-number" id="minutes">00</span> <span class="countdown-label">دقیقه</span>
+         </div>
+         <div class="countdown-box"><span class="countdown-number" id="seconds">00</span> <span class="countdown-label">ثانیه</span>
+         </div>
+        </div><button class="bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-purple-600 hover:text-white transition mt-6">خرید کنید</button>
+       </div>
+      </div>
+     </div>
+     <div class="slider-item"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&amp;h=600&amp;fit=crop" alt="بنر 2" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+       <div class="text-center text-white">
+        <h2 class="text-4xl md:text-6xl font-bold mb-4">جدیدترین محصولات</h2>
+        <p class="text-xl md:text-2xl mb-6">کلکسیون جدید فصل</p><button class="bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-purple-600 hover:text-white transition">مشاهده</button>
+       </div>
+      </div>
+     </div>
+     <div class="slider-item"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&amp;h=600&amp;fit=crop" alt="بنر 3" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+       <div class="text-center text-white">
+        <h2 class="text-4xl md:text-6xl font-bold mb-4">ارسال رایگان</h2>
+        <p class="text-xl md:text-2xl mb-6">برای خریدهای بالای ۵۰۰ هزار تومان</p><button class="bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-purple-600 hover:text-white transition">اطلاعات بیشتر</button>
+       </div>
+      </div>
+     </div>
+    </div><button onclick="prevSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-100 rounded-full p-3 transition">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+     </svg></button> <button onclick="nextSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-100 rounded-full p-3 transition">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+     </svg></button>
+   </section><!-- Categories -->
+   <section id="categories" class="py-16 bg-white w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">دسته‌بندی‌های محصولات</h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div style="width: 330px; height: 300px;"  class="category-card bg-gradient-to-br  rounded-2xl p-6 text-white text-center cursor-pointer" onclick="filterByCategory('پوشاک')">
+       <div style="width: 100%; height: 100%;" class="text-5xl mb-4">
+        <img style="border-radius: 10px; width: 100%; height: 100%;" src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+       </div>
+       <h3 style="color: black; margin-top: -10px;" class="text-xl font-bold">پوشاک مردانه</h3>
+      </div>
+    <div style="width: 330px; height: 300px;"  class="category-card bg-gradient-to-br  rounded-2xl p-6 text-white text-center cursor-pointer" onclick="filterByCategory('پوشاک')">
+       <div style="width: 100%; height: 100%;" class="text-5xl mb-4">
+        <img style="border-radius: 10px; width: 100%; height: 100%;" src="https://plus.unsplash.com/premium_photo-1723780808432-357c758ade35?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDU2fHx8ZW58MHx8fHx8" alt="">
+       </div>
+       <h3 style="color: black; margin-top: -10px;" class="text-xl font-bold">پوشاک زنانه</h3>
+      </div>
+      <div style="width: 330px; height: 300px;"  class="category-card bg-gradient-to-br  rounded-2xl p-6 text-white text-center cursor-pointer" onclick="filterByCategory('پوشاک')">
+       <div style="width: 100%; height: 100%;" class="text-5xl mb-4">
+        <img style="border-radius: 10px; width: 100%; height: 100%;" src="https://images.unsplash.com/photo-1599045248463-7a532fb59952?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTN8fG1lbidzJTIwYWNjZXNzb3JpZXN8ZW58MHx8MHx8fDA%3D" alt="">
+       </div>
+       <h3 style="color: black; margin-top: -10px;" class="text-xl font-bold">اکسسوری مردانه</h3>
+      </div>
+      <div style="width: 330px; height: 300px;"  class="category-card bg-gradient-to-br  rounded-2xl p-6 text-white text-center cursor-pointer" onclick="filterByCategory('پوشاک')">
+       <div style="width: 100%; height: 100%;" class="text-5xl mb-4">
+        <img style="border-radius: 10px; width: 100%; height: 100%;" src="https://images.unsplash.com/photo-1672411914700-7af0e7530999?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQ3fHxXb21lbidzJTIwYWNjZXNzb3J5fGVufDB8fDB8fHww" alt="">
+       </div>
+       <h3 style="color: black; margin-top: -10px;" class="text-xl font-bold">اکسسوری زنانه</h3>
+      </div>
+     </div>
+    </div>
+   </section><!-- Popular Products with Filter -->
+   <section id="products" class="py-16 bg-gray-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-8 text-gray-800">پرطرفدارترین محصولات</h2><!-- Filter Panel -->
+     <div class="filter-panel">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+       <div class="filter-group"><label class="block text-sm font-bold mb-2">دسته‌بندی</label> <select id="categoryFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <option value="">همه</option> <option value="پوشاک">پوشاک</option> <option value="الکترونیک">الکترونیک</option> </select>
+       </div>
+       <div class="filter-group"><label class="block text-sm font-bold mb-2">قیمت از</label> <input type="number" id="minPrice" placeholder="۰" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div class="filter-group"><label class="block text-sm font-bold mb-2">قیمت تا</label> <input type="number" id="maxPrice" placeholder="۱۰٠۰۰۰۰۰" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div class="filter-group"><label class="block text-sm font-bold mb-2">مرتب‌س��زی</label> <select id="sortFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <option value="default">پیش‌فرض</option> <option value="price-asc">ارزان‌ترین</option> <option value="price-desc">گران‌ترین</option> <option value="rating">بیشترین امتیاز</option> </select>
+       </div>
+      </div><button onclick="applyFilters()" class="mt-4 bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">اعمال فیلتر</button>
+     </div>
+     <div id="popularProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"><!-- Products will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Banner Section -->
+   <section class="py-16 bg-gradient-to-r from-purple-600 to-blue-600 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+     <h2 class="text-4xl md:text-5xl font-bold mb-6">فروش ویژه آخر هفته</h2>
+     <p class="text-xl md:text-2xl mb-8">تا ۷۰٪ تخفیف روی محصولات منتخب</p><button class="bg-white text-purple-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition">همین حالا خرید کنید</button>
+    </div>
+   </section><!-- New Products -->
+   <section class="py-16 bg-white w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">جدیدترین محصولات</h2>
+     <div id="newProducts"  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"><!-- Products will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Special Offers -->
+   <section class="py-16 bg-gray-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">پیشنهادهای ویژه</h2>
+     <div id="specialOffers" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"><!-- Products will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Recently Viewed -->
+   <section class="recently-viewed w-full" id="recentlyViewedSection" style="display: none;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">بازدیدهای اخیر شما</h2>
+     <div id="recentlyViewed" class="grid grid-cols-2 md:grid-cols-4 gap-6"><!-- Recently viewed products will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section class="py-16 bg-white w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">نظرات مشتریان</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="testimonial-card rounded-2xl p-8 text-white">
+       <div class="flex items-center mb-4">
+        <div class="rating-stars text-3xl">
+         ⭐⭐⭐⭐⭐
+        </div>
+       </div>
+       <p class="mb-4 text-lg">"کیفیت عالی و ارسال سریع. بسیار راضی هستم!"</p>
+       <p class="font-bold">- سارا احمدی</p>
+      </div>
+      <div class="testimonial-card rounded-2xl p-8 text-white">
+       <div class="flex items-center mb-4">
+        <div class="rating-stars text-3xl">
+         ⭐⭐⭐⭐⭐
+        </div>
+       </div>
+       <p class="mb-4 text-lg">"قیمت‌های مناسب و محصولات متنوع. حتماً دوباره خرید می‌کنم."</p>
+       <p class="font-bold">- علی رضایی</p>
+      </div>
+      <div class="testimonial-card rounded-2xl p-8 text-white">
+       <div class="flex items-center mb-4">
+        <div class="rating-stars text-3xl">
+         ⭐⭐⭐⭐⭐
+        </div>
+       </div>
+       <p class="mb-4 text-lg">"پشتیبانی عالی و پاسخگویی سریع. توصیه می‌کنم!"</p>
+       <p class="font-bold">- مریم کریمی</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Blog -->
+   <section id="blog" class="py-16 bg-gray-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">آخرین مقالات</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition"><img src="https://images.unsplash.com/photo-1523380677598-64d85d015339?w=400&amp;h=300&amp;fit=crop" alt="مقاله 1" class="w-full h-48 object-cover">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-3">راهنمای خرید لباس مناسب</h3>
+        <p class="text-gray-600 mb-4">نکات مهم برای انتخاب لباس متناسب با فصل...</p><button onclick="openBlogPost(1)" class="text-purple-600 font-bold hover:underline">ادامه مطلب ←</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition"><img src="https://dkstatics-public.digikala.com/digikala-products/9f023f90113eaf86c0a1f1a16c8430911a9de8be_1763899097.jpg?x-oss-process=image/resize,m_lfit,h_350,w_350/quality,q_80" alt="مقاله 2" class="w-full h-48 object-cover">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-3">بهترین لباس های سال</h3>
+        <p class="text-gray-600 mb-4">معرفی برترین لباس های زنانه موجود در بازار...</p><button onclick="openBlogPost(2)" class="text-purple-600 font-bold hover:underline">ادامه مطلب ←</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition"><img src="https://dkstatics-public.digikala.com/digikala-products/35681a60c2fd7d568cb0ea2b38242959617ecf24_1763543909.jpg?x-oss-process=image/resize,m_lfit,h_350,w_350/quality,q_80" alt="مقاله 3" class="w-full h-48 object-cover">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-3">چیدمان استایل به سبک مدرن</h3>
+        <p class="text-gray-600 mb-4">ایده‌هایی برای دکوراسیون داخلی لباس شما...</p><button onclick="openBlogPost(3)" class="text-purple-600 font-bold hover:underline">ادامه مطلب ←</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer id="contact" class="bg-gray-900 text-white py-16 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <h3 class="text-2xl font-bold mb-4">فروشگاه مدرن</h3>
+       <p class="text-gray-400">بهترین محصولات با بهترین قیمت</p>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">لینک‌های مفید</h4>
+       <ul class="space-y-2 text-gray-400">
+        <li><a href="#" class="hover:text-white transition">درباره ما</a></li>
+        <li><a href="#" class="hover:text-white transition">تماس با ما</a></li>
+        <li><a href="#" class="hover:text-white transition">��وانین و م��ررات</a></li>
+        <li><a href="#" class="hover:text-white transition">سوالات متداول</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">خدمات مشتریان</h4>
+       <ul class="space-y-2 text-gray-400">
+        <li><a href="#" class="hover:text-white transition">پیگیری سفارش</a></li>
+        <li><a href="#" class="hover:text-white transition">رویه بازگشت ک��لا</a></li>
+        <li><a href="#" class="hover:text-white transition">شیوه‌های پرداخت</a></li>
+        <li><a href="#" class="hover:text-white transition">راهنمای خرید</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">تماس با ما</h4>
+       <ul class="space-y-2 text-gray-400">
+        <li>📞 تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</li>
+        <li>📧 ایمیل: info@shop.com</li>
+        <li>📍 آدرس: تهران، خیابان ولیعصر</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+      <p>© ۱۴۰۳ فروشگاه مدرن. تمامی حقوق محفوظ است.</p>
+     </div>
+    </div>
+   </footer>
+  </main><!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+   <div class="modal-content bg-white rounded-2xl w-full max-w-2xl overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+     <h3 class="text-2xl font-bold">سبد خرید شما</h3><button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg></button>
+    </div>
+    <div id="cartItems" class="p-6"><!-- Cart items will be inserted here -->
+    </div>
+    <div class="p-6 border-t border-gray-200 bg-gray-50">
+     <div class="coupon-input"><input type="text" id="couponInput" placeholder="کد تخفیف" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <button onclick="applyCoupon()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">اعمال</button>
+     </div>
+     <div class="flex justify-between items-center mb-2"><span class="text-lg">جمع جزء:</span> <span id="subtotal" class="text-lg">۰ تومان</span>
+     </div>
+     <div class="flex justify-between items-center mb-2"><span class="text-lg">هزینه ارسال:</span> <span id="shippingCost" class="text-lg text-green-600">رایگان</span>
+     </div>
+     <div class="flex justify-between items-center mb-4 pb-4 border-b"><span class="text-lg">تخفیف:</span> <span id="discountAmount" class="text-lg text-red-600">۰ تومان</span>
+     </div>
+     <div class="flex justify-between items-center mb-4"><span class="text-xl font-bold">جمع کل:</span> <span id="totalPrice" class="text-2xl font-bold text-purple-600">۰ تومان</span>
+     </div> <a href="darghah.html"><button class="w-full bg-purple-600 text-white py-4 rounded-full font-bold text-lg hover:bg-purple-700 transition">تکمیل خرید</button></a>
+    </div>
+   </div>
+  </div><!-- Wishlist Modal -->
+  <div id="wishlistModal" class="modal">
+   <div class="modal-content bg-white rounded-2xl w-full max-w-2xl overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+     <h3 class="text-2xl font-bold">لیست علاقه‌مندی‌های شما</h3><button onclick="toggleWishlist()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg></button>
+    </div>
+    <div id="wishlistItems" class="p-6"><!-- Wishlist items will be inserted here -->
+    </div>
+   </div>
+  </div><!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal">
+   <div class="modal-content bg-white rounded-2xl w-full max-w-4xl overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+     <h3 class="text-2xl font-bold">مشاهده سریع محصول</h3><button onclick="closeQuickView()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg></button>
+    </div>
+    <div id="quickViewContent" class="p-6"><!-- Quick view content will be inserted here -->
+    </div>
+   </div>
+  </div><!-- Compare Modal -->
+  <div id="compareModal" class="modal">
+   <div class="modal-content bg-white rounded-2xl w-full max-w-6xl overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+     <h3 class="text-2xl font-bold">مقایسه محصو��ات</h3><button onclick="closeCompare()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg></button>
+    </div>
+    <div id="compareContent" class="p-6"><!-- Compare content will be inserted here -->
+    </div>
+   </div>
+  </div><!-- Blog Post Modal -->
+  <div id="blogModal" class="modal">
+   <div class="modal-content bg-white rounded-2xl w-full max-w-4xl overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+     <h3 class="text-2xl font-bold" id="blogModalTitle">عنوان مقاله</h3><button onclick="closeBlogPost()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg></button>
+    </div>
+    <div id="blogContent" class="p-6"><!-- Blog content will be inserted here -->
+    </div>
+   </div>
+  </div><!-- Toast Notification -->
+  <div id="toast" class="toast">
+   <div class="text-4xl">
+    ✅
+   </div>
+   <div>
+    <div class="font-bold" id="toastTitle">
+     موفق!
+    </div>
+    <div class="text-sm text-gray-600" id="toastMessage">
+     محصول به سبد خرید اضافه شد
+    </div>
+   </div>
+  </div><!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+   </svg>
+  </div><!-- Chat Widget -->
+  <div class="chat-widget">
+   <div class="chat-button" onclick="toggleChat()">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+    </svg>
+   </div>
+   <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+     پشتیبانی آنلاین 
+     <div class="text-xs opacity-80">
+      معمولاً ��رف چند دقیقه پاسخ می‌دهیم
+     </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+     <div class="chat-message">
+      سلام! چطور می‌تونم کمکتون کنم؟ 😊
+     </div>
+    </div>
+    <div class="chat-input-container">
+     <form onsubmit="sendMessage(event)" class="flex gap-2"><input type="text" id="chatInput" placeholder="پیام خود را بنویسید..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <button type="submit" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">ارسال</button>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+        // Products Data with Ratings
+        const products = [
+            { id: 1, name: 'پیراهن مردانه', price: 250000, image: '1766319635_p-large.jpg', category: 'پوشاک مردانه', isNew: 20, rating: 4.5, views: 0 },
+            { id: 2, name: 'پلیور مردانه', price: 890000, image: '1766391951_p-large.jpg', category: 'پوشاک مردانه', discount: 20, rating: 4.8, views: 0 },
+            { id: 3, name: 'کاپشن مردانه', price: 1200000, image: '1766934669_p-large.jpg', category: 'پوشاک مردانه', isNew: 20, rating: 4.7, views: 0 },
+            { id: 4, name: 'هودی مردانه', price: 2500000, image: '1767167542_p-large.jpg', category: 'پوشاک مردانه', discount: 15, rating: 4.9, views: 0 },
+            { id: 5, name: 'جوراب مردانه', price: 450000, image: 'https://dkstatics-public.digikala.com/digikala-products/81ffe2ea15e1c1cbb00cfe71ec5cb5698e4d97aa_1660129410.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'پوشاک مردانه', isNew: true, rating: 4.3, views: 0 },
+            { id: 6, name: 'عینک آفتابی', price: 320000, image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop', category: 'پوشاک', discount: 30, rating: 4.6, views: 0 },
+            { id: 7, name: 'زیر پوش مردانه', price: 380000, image: 'https://dkstatics-public.digikala.com/digikala-products/fb74de4fabfdc19b43791e74f8045da8668e0485_1716817378.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'الکترونیک', isNew: true, rating: 4.4, views: 0 },
+            { id: 8, name: 'پلیور مردانه تریکو', price: 560000, image: 'https://dkstatics-public.digikala.com/digikala-products/9be90de2b063c180c4be29ed63eb469681feaea3_1728384748.jpg?x-oss-process=image/resize,w_1600/quality,q_80', category: 'الکترونیک', discount: 25, rating: 4.7, views: 0 },
+            { id: 9, name: 'هودی زمستانی', price: 680000, image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop', category: 'پوشاک', isNew: true, rating: 4.8, views: 0 },
+            { id: 10, name: 'کیف دستی', price: 420000, image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=400&fit=crop', category: 'پوشاک', discount: 20, rating: 4.5, views: 0 },
+            { id: 11, name: 'کاپشن زمستانه', price: 290000, image: 'https://dkstatics-public.digikala.com/digikala-products/1deec34197e49f4bf350de607df378dd3d28fad1_1694247035.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'الکترونیک', isNew: true, rating: 4.2, views: 0 },
+            { id: 12, name: 'تیشزت زنانه', price: 1800000, image: 'https://dkstatics-public.digikala.com/digikala-products/a7385df0c52d811bc7d558ef1dd77f3f83767c3c_1734722191.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'الکترونیک', discount: 10, rating: 4.9, views: 0 },
+            { id: 13, name: 'پیراهن مردانه', price: 380000, image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=400&fit=crop', category: 'پوشاک', isNew: true, rating: 4.4, views: 0 },
+            { id: 14, name: 'شلوار جین', price: 520000, image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop', category: 'لوازم ارایشی', discount: 15, rating: 4.6, views: 0 },
+            { id: 15, name: 'لگینگ زنانه ', price: 750000, image: 'https://dkstatics-public.digikala.com/digikala-products/5e64b93fbf7ee8142f5659d2fc6965b5c02f335c_1636641206.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'الکترونیک', isNew: true, rating: 4.7, views: 0 },
+            { id: 16, name: 'هودی زنانه مشکی', price: 3200000, image: 'https://dkstatics-public.digikala.com/digikala-products/3c563fce46a90e2ef296a9f92f1a5deaa0b857ae_1759046286.jpg?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90', category: 'الکترونیک', discount: 20, rating: 4.9, views: 0 },
+        ];
+
+        let cart = [];
+        let wishlist = [];
+        let compareList = [];
+        let recentlyViewed = [];
+        let currentSlide = 0;
+        let isDarkMode = false;
+        let appliedDiscount = 0;
+
+        // Default config
+        const defaultConfig = {
+            primary_color: '#9333ea',
+            secondary_color: '#3b82f6',
+            text_color: '#1f2937',
+            background_color: '#f9fafb',
+            surface_color: '#ffffff',
+            store_title: 'فروشگاه مدرن',
+            banner_title: 'تخفیف‌های ��یژه',
+            banner_subtitle: 'تا ۵۰٪ تخفیف روی محصولات منتخب',
+            popular_title: 'پرطرفدارترین محصولات',
+            new_title: 'جدیدترین محصولات',
+            special_title: 'پیشنهادهای ویژه',
+            chat_greeting: 'سلام! چطور می‌تونم کمکتون کنم؟ 😊',
+            online_visitors: 'نفر الان در حال خرید'
+        };
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: async (config) => {
+                    const storeTitle = config.store_title || defaultConfig.store_title;
+                    const titleElements = document.querySelectorAll('.text-3xl.font-bold');
+                    if (titleElements[0]) {
+                        titleElements[0].textContent = storeTitle;
+                    }
+                    
+                    const bannerTitleElements = document.querySelectorAll('.slider-item h2');
+                    if (bannerTitleElements[0]) {
+                        bannerTitleElements[0].textContent = config.banner_title || defaultConfig.banner_title;
+                    }
+                    
+                    const bannerSubtitleElements = document.querySelectorAll('.slider-item p');
+                    if (bannerSubtitleElements[0]) {
+                        bannerSubtitleElements[0].textContent = config.banner_subtitle || defaultConfig.banner_subtitle;
+                    }
+                    
+                    const popularTitleEl = document.querySelector('#products h2');
+                    if (popularTitleEl) {
+                        popularTitleEl.textContent = config.popular_title || defaultConfig.popular_title;
+                    }
+                    
+                    const newTitleEl = document.querySelectorAll('section')[5]?.querySelector('h2');
+                    if (newTitleEl) {
+                        newTitleEl.textContent = config.new_title || defaultConfig.new_title;
+                    }
+                    
+                    const specialTitleEl = document.querySelectorAll('section')[6]?.querySelector('h2');
+                    if (specialTitleEl) {
+                        specialTitleEl.textContent = config.special_title || defaultConfig.special_title;
+                    }
+                    
+                    const chatGreeting = document.querySelector('.chat-messages .chat-message');
+                    if (chatGreeting) {
+                        chatGreeting.textContent = config.chat_greeting || defaultConfig.chat_greeting;
+                    }
+                    
+                    const onlineText = document.getElementById('onlineText');
+                    if (onlineText) {
+                        onlineText.textContent = config.online_visitors || defaultConfig.online_visitors;
+                    }
+                    
+                    document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+                    
+                    const surfaceElements = document.querySelectorAll('.bg-white');
+                    surfaceElements.forEach(el => {
+                        el.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+                    });
+                    
+                    const textElements = document.querySelectorAll('.text-gray-800, .text-gray-700');
+                    textElements.forEach(el => {
+                        el.style.color = config.text_color || defaultConfig.text_color;
+                    });
+                    
+                    const primaryElements = document.querySelectorAll('.bg-purple-600, .text-purple-600, .from-purple-600, .to-purple-600');
+                    primaryElements.forEach(el => {
+                        if (el.classList.contains('bg-purple-600')) {
+                            el.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+                        }
+                        if (el.classList.contains('text-purple-600')) {
+                            el.style.color = config.primary_color || defaultConfig.primary_color;
+                        }
+                    });
+                    
+                    const secondaryElements = document.querySelectorAll('.bg-blue-600, .text-blue-600, .from-blue-600, .to-blue-600');
+                    secondaryElements.forEach(el => {
+                        if (el.classList.contains('bg-blue-600')) {
+                            el.style.backgroundColor = config.secondary_color || defaultConfig.secondary_color;
+                        }
+                        if (el.classList.contains('text-blue-600')) {
+                            el.style.color = config.secondary_color || defaultConfig.secondary_color;
+                        }
+                    });
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['store_title', config.store_title || defaultConfig.store_title],
+                    ['banner_title', config.banner_title || defaultConfig.banner_title],
+                    ['banner_subtitle', config.banner_subtitle || defaultConfig.banner_subtitle],
+                    ['popular_title', config.popular_title || defaultConfig.popular_title],
+                    ['new_title', config.new_title || defaultConfig.new_title],
+                    ['special_title', config.special_title || defaultConfig.special_title],
+                    ['chat_greeting', config.chat_greeting || defaultConfig.chat_greeting],
+                    ['online_visitors', config.online_visitors || defaultConfig.online_visitors]
+                ])
+            });
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('darkModeIcon');
+            if (isDarkMode) {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+            }
+        }
+
+        // Show Toast Notification
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Render Products - SIMPLIFIED VERSION
+        function renderProducts(container, productList) {
+            const html = productList.map(product => {
+                const isInWishlist = wishlist.some(w => w.id === product.id);
+                const finalPrice = product.price * (1 - (product.discount || 0) / 100);
+                
+                return `
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl fade-in cursor-pointer" data-product-id="${product.id}" onclick="openQuickView(${product.id})">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-56 object-cover" loading="lazy">
+                        ${product.discount ? `<div class="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-bold">${product.discount}٪</div>` : ''}
+                        <button onclick="toggleWishlistItem(${product.id}, event)" class="wishlist-btn ${isInWishlist ? 'active' : ''} bg-white rounded-full p-2 shadow-md hover:scale-110 transition">
+                            <svg class="w-5 h-5" fill="${isInWishlist ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-bold mb-3 text-gray-800 truncate">${product.name}</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="rating-stars text-xs text-yellow-500">
+                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                            </div>
+                            <span class="text-xs text-gray-500">${product.rating}</span>
+                        </div>
+                        <div class="mb-4">
+                            ${product.discount ? `<div class="text-gray-400 line-through text-sm mb-1">${product.price.toLocaleString('fa-IR')} تومان</div>` : ''}
+                            <div class="text-purple-600 font-bold text-lg">${finalPrice.toLocaleString('fa-IR')} تومان</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart(${product.id}); event.stopPropagation();" class="flex-1 bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition font-medium">
+                                افزودن به سبد
+                            </button>
+                            <button onclick="toggleCompareItem(${product.id}); event.stopPropagation();" class="bg-blue-100 text-blue-600 px-4 py-3 rounded-lg hover:bg-blue-200 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+            
+            document.getElementById(container).innerHTML = html;
+            
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 100);
+        }
+
+        renderProducts('popularProducts', products.slice(0, 8));
+        renderProducts('newProducts', products.filter(p => p.isNew));
+        renderProducts('specialOffers', products.filter(p => p.discount));
+
+        // Track Product View
+        function trackProductView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.views++;
+                if (!recentlyViewed.some(p => p.id === productId)) {
+                    recentlyViewed.unshift(product);
+                    if (recentlyViewed.length > 4) {
+                        recentlyViewed.pop();
+                    }
+                    updateRecentlyViewed();
+                }
+            }
+        }
+
+        // Update Recently Viewed
+        function updateRecentlyViewed() {
+            if (recentlyViewed.length > 0) {
+                document.getElementById('recentlyViewedSection').style.display = 'block';
+                renderProducts('recentlyViewed', recentlyViewed);
+            }
+        }
+
+        // Quick View
+        function openQuickView(productId) {
+            trackProductView(productId);
+            const product = products.find(p => p.id === productId);
+            const finalPrice = product.price * (1 - (product.discount || 0) / 100);
+            
+            document.getElementById('quickViewContent').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">${product.name}</h2>
+                        <div class="rating-stars text-2xl mb-4 text-yellow-500">
+                            ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                            <span class="text-gray-600 mr-2 text-lg">(${product.rating})</span>
+                        </div>
+                        <div class="mb-6">
+                            ${product.discount ? `<span class="text-gray-400 line-through text-xl ml-4">${product.price.toLocaleString('fa-IR')} تومان</span>` : ''}
+                            <span class="text-purple-600 font-bold text-3xl">${finalPrice.toLocaleString('fa-IR')} تومان</span>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            این محصول از بهترین کیفیت برخوردار است و با گارانتی اصالت و سلامت فیزیکی کالا ارسال می‌شود.
+                        </p>
+                        <div class="flex gap-4">
+                            <button onclick="addToCart(${product.id}); closeQuickView();" class="flex-1 bg-purple-600 text-white px-6 py-3 rounded-full font-bold hover:bg-purple-700 transition">افزودن به سبد خرید</button>
+                            <button onclick="toggleWishlistItem(${product.id})" class="bg-pink-100 text-pink-600 px-6 py-3 rounded-full font-bold hover:bg-pink-200 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('quickViewModal').classList.add('active');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.remove('active');
+        }
+
+        // Wishlist Functions
+        function toggleWishlist() {
+            const modal = document.getElementById('wishlistModal');
+            modal.classList.toggle('active');
+            updateWishlistDisplay();
+        }
+
+        function toggleWishlistItem(productId, event) {
+            if (event) event.stopPropagation();
+            
+            const product = products.find(p => p.id === productId);
+            const index = wishlist.findIndex(w => w.id === productId);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast('حذف شد', 'محصول از لیست علاقه‌مندی‌ها حذف شد');
+            } else {
+                wishlist.push(product);
+                showToast('اضافه شد', 'محصول به لیست علاقه‌مندی‌ها اضافه شد');
+            }
+            
+            updateWishlistCount();
+            updateWishlistDisplay();
+            
+            // Re-render products to update wishlist button state
+            renderProducts('popularProducts', products.slice(0, 8));
+            renderProducts('newProducts', products.filter(p => p.isNew));
+            renderProducts('specialOffers', products.filter(p => p.discount));
+        }
+
+        function updateWishlistCount() {
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        }
+
+        function updateWishlistDisplay() {
+            const container = document.getElementById('wishlistItems');
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 py-8">لیست علاقه‌مندی‌های شما خالی است</p>';
+                return;
+            }
+            
+            container.innerHTML = wishlist.map(item => {
+                const finalPrice = item.price * (1 - (item.discount || 0) / 100);
+                return `
+                    <div class="flex items-center justify-between mb-4 pb-4 border-b">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded">
+                        <div class="flex-1 mx-4">
+                            <h4 class="font-bold">${item.name}</h4>
+                            <p class="text-purple-600">${finalPrice.toLocaleString('fa-IR')} تومان</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart(${item.id})" class="bg-purple-600 text-white px-4 py-2 rounded-full hover:bg-purple-700 transition">افزودن</button>
+                            <button onclick="toggleWishlistItem(${item.id})" class="text-red-500">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Compare Functions
+        function toggleCompareItem(productId) {
+            const product = products.find(p => p.id === productId);
+            const index = compareList.findIndex(c => c.id === productId);
+            
+            if (index > -1) {
+                compareList.splice(index, 1);
+                showToast('حذف شد', 'محصول از لیست مقایسه حذف شد');
+            } else {
+                if (compareList.length >= 3) {
+                    showToast('خطا', 'حداکثر 3 محصول می‌توانید مقایسه کنید');
+                    return;
+                }
+                compareList.push(product);
+                showToast('اضافه شد', 'محصول به لیست مقایسه اضافه شد');
+            }
+            
+            updateCompareCount();
+            renderProducts('popularProducts', products.slice(0, 8));
+            renderProducts('newProducts', products.filter(p => p.isNew));
+            renderProducts('specialOffers', products.filter(p => p.discount));
+        }
+
+        function updateCompareCount() {
+            const countElements = document.querySelectorAll('#compareCount');
+            countElements.forEach(el => {
+                el.textContent = compareList.length;
+            });
+        }
+
+        function openCompare() {
+            if (compareList.length === 0) {
+                showToast('لیست خالی', 'هنوز محصولی برای مقایسه انتخاب نکرده‌اید');
+                return;
+            }
+            
+            const content = `
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="p-4 text-right">ویژگی</th>
+                                ${compareList.map(p => `<th class="p-4">${p.name}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold">تصویر</td>
+                                ${compareList.map(p => `<td class="p-4"><img src="${p.image}" class="w-32 h-32 object-cover rounded mx-auto"></td>`).join('')}
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold">قیمت</td>
+                                ${compareList.map(p => `<td class="p-4 text-center text-purple-600 font-bold">${(p.price * (1 - (p.discount || 0) / 100)).toLocaleString('fa-IR')} تومان</td>`).join('')}
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold">امتیاز</td>
+                                ${compareList.map(p => `<td class="p-4 text-center text-yellow-500">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))} (${p.rating})</td>`).join('')}
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold">دسته‌بندی</td>
+                                ${compareList.map(p => `<td class="p-4 text-center">${p.category}</td>`).join('')}
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold">تخفیف</td>
+                                ${compareList.map(p => `<td class="p-4 text-center">${p.discount ? p.discount + '٪' : 'ندارد'}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">عملیات</td>
+                                ${compareList.map(p => `
+                                    <td class="p-4 text-center">
+                                        <button onclick="addToCart(${p.id}); closeCompare();" class="bg-purple-600 text-white px-4 py-2 rounded-full hover:bg-purple-700 transition mb-2 w-full">افزودن به سبد</button>
+                                        <button onclick="toggleCompareItem(${p.id}); openCompare();" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition w-full">حذف</button>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            document.getElementById('compareContent').innerHTML = content;
+            document.getElementById('compareModal').classList.add('active');
+        }
+
+        function closeCompare() {
+            document.getElementById('compareModal').classList.remove('active');
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            showToast('موفق!', 'محصول به سبد خرید اضافه شد');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const subtotalEl = document.getElementById('subtotal');
+            const shippingEl = document.getElementById('shippingCost');
+            const discountEl = document.getElementById('discountAmount');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-8">سبد خرید ��ما خالی است</p>';
+                subtotalEl.textContent = '۰ تومان';
+                shippingEl.textContent = 'رایگان';
+                discountEl.textContent = '۰ تومان';
+                totalPrice.textContent = '۰ تومان';
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => {
+                const price = item.price * (1 - (item.discount || 0) / 100);
+                return sum + (price * item.quantity);
+            }, 0);
+            
+            const shipping = subtotal >= 500000 ? 0 : 50000;
+            const discount = Math.floor(subtotal * appliedDiscount / 100);
+            const total = subtotal + shipping - discount;
+            
+            cartItems.innerHTML = cart.map(item => {
+                const price = item.price * (1 - (item.discount || 0) / 100);
+                return `
+                    <div class="flex items-center justify-between mb-4 pb-4 border-b">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                        <div class="flex-1 mx-4">
+                            <h4 class="font-bold">${item.name}</h4>
+                            <p class="text-gray-600">${price.toLocaleString('fa-IR')} تومان</p>
+                        </div>
+                        <div class="flex items-center space-x-2 space-x-reverse">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+                            <span class="font-bold mx-2">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 mr-2">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            subtotalEl.textContent = subtotal.toLocaleString('fa-IR') + ' تومان';
+            shippingEl.textContent = shipping === 0 ? 'رایگان' : shipping.toLocaleString('fa-IR') + ' تومان';
+            discountEl.textContent = discount.toLocaleString('fa-IR') + ' تومان';
+            totalPrice.textContent = total.toLocaleString('fa-IR') + ' تومان';
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        // Coupon Code
+        function applyCoupon() {
+            const couponInput = document.getElementById('couponInput');
+            const code = couponInput.value.trim().toUpperCase();
+            
+            const coupons = {
+                'SAVE10': 10,
+                'SAVE20': 20,
+                'WELCOME': 15
+            };
+            
+            if (coupons[code]) {
+                appliedDiscount = coupons[code];
+                showToast('موفق!', `کد تخفیف ${coupons[code]}٪ اعمال شد`);
+                couponInput.value = '';
+                updateCart();
+            } else {
+                showToast('خطا', 'کد تخفیف نامعتبر است');
+            }
+        }
+
+        // Filter Functions
+        function filterByCategory(category) {
+            const filtered = products.filter(p => p.category === category);
+            renderProducts('popularProducts', filtered);
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseInt(document.getElementById('maxPrice').value) || Infinity;
+            const sort = document.getElementById('sortFilter').value;
+            
+            let filtered = products.filter(p => {
+                const categoryMatch = !category || p.category === category;
+                const finalPrice = p.price * (1 - (p.discount || 0) / 100);
+                const priceMatch = finalPrice >= minPrice && finalPrice <= maxPrice;
+                return categoryMatch && priceMatch;
+            });
+            
+            if (sort === 'price-asc') {
+                filtered.sort((a, b) => {
+                    const priceA = a.price * (1 - (a.discount || 0) / 100);
+                    const priceB = b.price * (1 - (b.discount || 0) / 100);
+                    return priceA - priceB;
+                });
+            } else if (sort === 'price-desc') {
+                filtered.sort((a, b) => {
+                    const priceA = a.price * (1 - (a.discount || 0) / 100);
+                    const priceB = b.price * (1 - (b.discount || 0) / 100);
+                    return priceB - priceA;
+                });
+            } else if (sort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+            
+            renderProducts('popularProducts', filtered);
+            showToast('فیلتر اعمال شد', `${filtered.length} محصول یافت شد`);
+        }
+
+        // Slider Functions
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slider-item');
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            const slides = document.querySelectorAll('.slider-item');
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const track = document.getElementById('sliderTrack');
+            track.style.transform = `translateX(${currentSlide * 100}%)`;
+        }
+
+        setInterval(nextSlide, 5000);
+
+        // Countdown Timer
+        function updateCountdown() {
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 3);
+            endDate.setHours(23, 59, 59);
+            
+            const now = new Date();
+            const diff = endDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Search Function
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (query === '') {
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query)
+            );
+            
+            if (filtered.length === 0) {
+                searchResults.innerHTML = '<div class="p-4 text-gray-500 text-center">نتیجه‌ای یافت نشد</div>';
+            } else {
+                searchResults.innerHTML = filtered.map(product => {
+                    const finalPrice = product.price * (1 - (product.discount || 0) / 100);
+                    return `
+                        <div class="flex items-center p-4 hover:bg-gray-50 cursor-pointer border-b" onclick="addToCart(${product.id}); searchResults.classList.remove('active');">
+                            <img src="${product.image}" alt="${product.name}" class="w-16 h-16 object-cover rounded ml-4">
+                            <div class="flex-1">
+                                <h4 class="font-bold">${product.name}</h4>
+                                <p class="text-purple-600">${finalPrice.toLocaleString('fa-IR')} تومان</p>
+                                <div class="rating-stars text-xs mt-1 text-yellow-500">
+                                    ${'★'.repeat(Math.floor(product.rating))} (${product.rating})
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            searchResults.classList.add('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Chat Functions
+        function toggleChat() {
+            document.getElementById('chatBox').classList.toggle('active');
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message bg-purple-100 mr-auto';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+            
+            input.value = '';
+            
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'chat-message';
+                botMessage.textContent = 'ممنون از پیام شما! به زودی پاسخ می‌دهیم. 😊';
+                messagesContainer.appendChild(botMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const main = document.querySelector('main');
+            const scrolled = main.scrollTop;
+            const height = main.scrollHeight - main.clientHeight;
+            const progress = (scrolled / height) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Back to Top Button
+            const backToTop = document.getElementById('backToTop');
+            if (scrolled > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            document.querySelector('main').scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Online Visitors Counter
+        function updateOnlineCount() {
+            const count = Math.floor(Math.random() * 50) + 100;
+            document.getElementById('onlineCount').textContent = count;
+        }
+
+        setInterval(updateOnlineCount, 10000);
+        updateOnlineCount();
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Blog Posts Data
+        const blogPosts = {
+            1: {
+                title: 'راهنمای خرید لباس مناسب',
+                image: 'https://images.unsplash.com/photo-1523380677598-64d85d015339?w=800&h=400&fit=crop',
+                date: '۱۵ اسفند ۱۴۰۲',
+                author: 'تیم تحریریه',
+                content: `
+                    <p class="mb-4 text-lg leading-relaxed">انتخاب لباس مناسب یکی از مهم‌ترین عواملی است که می‌تواند ظاهر و اعتماد به نفس شما را تحت تاثیر قرار دهد. در این مقاله قصد داریم نکات مهمی را در مورد انتخاب لباس متناسب با فصل و سلیقه شخصی با شما در میان بگذاریم.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۱. توجه به رن��‌بندی</h3>
+                    <p class="mb-4 leading-relaxed">رنگ‌های لباس باید با پوست، مو و چشم شما هماهنگی داشته باشد. رنگ‌های روشن برای فصل بهار و تابستان و رنگ‌های تیره برای پاییز و زمستان مناسب‌تر هستند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۲. انتخاب سایز مناسب</h3>
+                    <p class="mb-4 leading-relaxed">هرگز لباس‌های خیلی تنگ یا خیلی گشاد نخرید. لباسی که سایز مناسبی داشته باشد، هیکل شما را بهتر نشان می‌دهد و راحتی بیشتری دارد.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۳. کیفیت پارچه</h3>
+                    <p class="mb-4 leading-relaxed">به کیفیت پارچه توجه کنید. پارچه‌های طبیعی مثل پنبه و کتان برای هوای گرم و پارچه‌های پشمی برای هوای سرد مناسب هستند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۴. ست کردن لباس</h3>
+                    <p class="mb-4 leading-relaxed">یاد بگیرید که چگونه لباس‌های مختلف را با هم ست کنید. ترکیب رنگ‌ها و استایل‌های مختلف می‌تواند ظاهری منحصر به فرد به شما بدهد.</p>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg mt-6">
+                        <h4 class="font-bold text-xl mb-3">💡 نکته طلایی</h4>
+                        <p class="leading-relaxed">همیشه قبل از خرید، لباس را امتحان کنید و مطمئن شوید که با آن ا��ساس راحتی می‌کنید. زیبایی واقعی در ��احتی و اعتماد به نفس است!</p>
+                    </div>
+                `
+            },
+            2: {
+                title: 'بهترین گوشی‌های سال',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=400&fit=crop',
+                date: '۱۲ اسفند ۱۴۰۲',
+                author: 'تیم فناوری',
+                content: `
+                    <p class="mb-4 text-lg leading-relaxed">بازار گوشی‌های هوشمند امسال شاهد معرفی محصولات جذاب و پرقدرت بسیاری بوده است. در این مقاله به بررسی برترین گوشی‌های سال می‌پردازیم.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۱. محدوده قیمتی اقتصادی</h3>
+                    <p class="mb-4 leading-relaxed">گوشی‌های ای�� محدوده با قیمت مناسب، امکانات خوبی را ارائه می‌دهند. دوربین‌های با کیفیت، باتری‌های قدرتمند و پردازنده‌های مناسب از ویژگی‌های این گوشی‌ها هستند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۲. محدوده قیمتی میانی</h3>
+                    <p class="mb-4 leading-relaxed">این دسته از گوشی‌ها تعادل خوبی بین قیمت و کیفیت دارند. صفحه نمایش‌های با کیفیت بالا، دوربین‌های حرفه‌ای و شارژ سریع از امکانات این محدوده هستند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۳. محدوده قیمتی پرچم‌دار</h3>
+                    <p class="mb-4 leading-relaxed">گوشی‌های پرچم‌دار با جدیدترین فناوری‌ها، بهترین دوربین‌ها، صفحه‌نمایش‌های برتر و قدرتم��دترین پردازنده‌ها عرضه می‌شوند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">نکات مهم هنگام خرید</h3>
+                    <ul class="list-disc pr-6 mb-4 space-y-2">
+                        <li>ظرفیت باتری و سرعت شارژ</li>
+                        <li>کیفیت دوربین و امکانات عکاسی</li>
+                        <li>حافظه داخلی و رم</li>
+                        <li>نمایشگر و نرخ تازه‌سازی</li>
+                        <li>سیستم عامل و آپدیت‌های آینده</li>
+                    </ul>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg mt-6">
+                        <h4 class="font-bold text-xl mb-3">📱 توصیه ما</h4>
+                        <p class="leading-relaxed">قبل از خرید حتماً نیازهای خود را مشخص کنید. اگر عکاسی برایتان مهم است، روی دوربین تمرکز کنید. اگر بازی می‌کنید، پردازنده قدرتمند اولویت است.</p>
+                    </div>
+                `
+            },
+            3: {
+                title: 'چیدمان خانه به سبک مدرن',
+                image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=400&fit=crop',
+                date: '۱۰ اسفند ۱۴۰۲',
+                author: 'تیم دکوراسیون',
+                content: `
+                    <p class="mb-4 text-lg leading-relaxed">چیدمان و دکوراسیون داخلی خانه نقش مهمی در ایجاد فضایی دلنشین و آرامش‌بخش دارد. در این مقاله با اصول چیدمان خانه به سبک مدرن آشنا می‌شوید.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۱. استفاده از رنگ‌های خنثی</h3>
+                    <p class="mb-4 leading-relaxed">رنگ‌های خنثی مانند سفید، خاکستری، بژ و کرم پایه اصلی سبک مدرن هستند. این رنگ‌ها فضا را بزرگ‌تر و روشن‌تر نشان می‌دهند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۲. مینیمالیسم و سادگی</h3>
+                    <p class="mb-4 leading-relaxed">در سبک مدرن، کمتر یعنی بیشتر. از وسایل اضافی بپرهیزید و فقط اقلام ضروری و کاربردی را در فضا قرار دهید.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۳. نور طبیعی</h3>
+                    <p class="mb-4 leading-relaxed">نور طبیعی یکی از مهم‌ترین عناصر سبک مدرن است. از پنجره‌های بزرگ استفاده کنید و از پرده‌های سنگین بپرهیزید.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۴. مبلمان ساده و کاربردی</h3>
+                    <p class="mb-4 leading-relaxed">مبلمان مدرن باید ساده، تمیز و کاربردی باشد. خطوط صاف و فرم‌های هندسی از ویژگی‌های این سبک هستند.</p>
+                    
+                    <h3 class="text-2xl font-bold mb-3 mt-6">۵. ترکیب مواد مختلف</h3>
+                    <p class="mb-4 leading-relaxed">ترکیب چوب، فلز و شیشه می‌تواند عمق و جذابیت بیشتری به فضا ببخشد.</p>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg mt-6">
+                        <h4 class="font-bold text-xl mb-3">🏠 نکته کلیدی</h4>
+                        <p class="leading-relaxed">سبک مدرن به معنی سرد و بی‌روح بودن نیست. با اضافه کردن گیاهان طبیعی، تابلوهای هنری و وسایل دکوری منتخب، می‌توانید گرما و شخصیت به فضای خود ببخشید.</p>
+                    </div>
+                `
+            }
+        };
+
+        // Blog Functions
+        function openBlogPost(postId) {
+            const post = blogPosts[postId];
+            if (!post) return;
+            
+            document.getElementById('blogModalTitle').textContent = post.title;
+            document.getElementById('blogContent').innerHTML = `
+                <img src="${post.image}" alt="${post.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="flex items-center gap-4 mb-6 text-gray-600">
+                    <span>📅 ${post.date}</span>
+                    <span>✍️ ${post.author}</span>
+                </div>
+                <div class="prose max-w-none">
+                    ${post.content}
+                </div>
+            `;
+            
+            document.getElementById('blogModal').classList.add('active');
+            showToast('مقاله باز شد', 'از مطالعه لذت ببرید! 📖');
+        }
+
+        function closeBlogPost() {
+            document.getElementById('blogModal').classList.remove('active');
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9aab6adf7072d2eb',t:'MTc2NTE4ODA0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
